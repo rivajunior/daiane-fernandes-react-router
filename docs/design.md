@@ -2,6 +2,10 @@
 
 Why the site is the way it is. For commands and configuration see the [README](../README.md); for hosting see [deploy.md](deploy.md).
 
+## Status
+
+This version ran the live site until 2026-12-24. The [Astro version](https://github.com/rivajunior/daiane-fernandes) replaced it because it does the same job with less to maintain, and this one is kept as a backup. The notes below describe it as it was built.
+
 ## Intent
 
 Daiane Fernandes is a nutritionist ("Nutricionista", CRN-11 20771) based in Fortaleza, CE, who sees patients online across Brazil. The site is a single pt-BR landing page that explains her work and sends people to WhatsApp to book a first consultation or ask questions. It is her main discoverable presence, so SEO and speed matter more than features.

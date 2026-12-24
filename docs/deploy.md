@@ -1,5 +1,10 @@
 # Deploying to Cloudflare Workers
 
+**This is not the live site.** <https://daianefernandes.ntr.br/> is deployed from the [Astro version](https://github.com/rivajunior/daiane-fernandes). This backup has its own worker, `daiane-fernandes-react-router`, so deploying it cannot replace the live one. It has not been deployed under that name.
+
+- To publish it beside the live site, set `CF_WEB_ANALYTICS_TOKEN` to `''` in `cloudflare.config.ts` first: the token belongs to the live site.
+- To put it back on the live domain, set `worker.name` to `daiane-fernandes`, keep the token and run `vp run deploy`. That replaces the Astro version at once. First bring over any changes made there since 2026-12-24.
+
 The site is a React Router app on Cloudflare Workers with static assets. The home page, `sitemap.xml` and `robots.txt` are prerendered at build time; files are served without running the Worker, which only handles requests that match no file. Security headers come from `_headers` for files and from the Worker for everything else.
 
 ## One-time setup
@@ -16,8 +21,10 @@ The Worker does not redirect HTTP to HTTPS. In the Cloudflare dashboard, open th
 ```bash
 vp install
 vp run test
-vp run deploy   # build + generate CSP/_headers + cf deploy
+vp run deploy   # build + generate CSP/_headers + cf deploy --prebuilt
 ```
+
+Do not run plain `cf deploy`: it builds again and drops the generated `_headers`, so the page goes out without its security headers.
 
 Preview URLs are off (`previewUrls` in `cloudflare.config.ts`), so an uploaded version has no public address of its own. To share a preview, turn the setting on first; that also revives earlier preview addresses and aliases.
 

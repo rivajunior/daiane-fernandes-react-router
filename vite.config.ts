@@ -11,7 +11,8 @@ export default defineConfig({
       build: { command: 'react-router build && node scripts/generate-headers.ts', cache: false },
       'test:e2e': { command: 'playwright test', dependsOn: ['build'], cache: false },
       lhci: { command: 'lhci autorun', dependsOn: ['build'], cache: false },
-      deploy: { command: 'cf deploy', dependsOn: ['build'], cache: false },
+      // Without `--prebuilt`, `cf deploy` builds again and loses the `_headers` that `build` wrote.
+      deploy: { command: 'cf deploy --prebuilt', dependsOn: ['build'], cache: false },
     },
   },
   staged: {

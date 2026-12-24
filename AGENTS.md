@@ -34,6 +34,10 @@ release. Add a tool name to select part of the graph. For example, run
 
 <!--VITE PLUS END-->
 
+# This repository
+
+The React Router version of the landing page, kept as a backup. The main version, which the live site is deployed from, is the Astro one in [`daiane-fernandes`](https://github.com/rivajunior/daiane-fernandes). Make changes to the site there. Deploy this one only when asked; see [docs/deploy.md](docs/deploy.md).
+
 # Git workflow
 
 This is a solo project and does not use pull requests. Commit directly to `main`; do not create feature branches or open pull requests unless asked. Do not push unless asked.

@@ -7,7 +7,8 @@ import { bindings, defineConfig } from 'cf/config'
 
 export default defineConfig({
   worker: {
-    name: 'daiane-fernandes',
+    // Not the live site's worker, which is `daiane-fernandes`: deploying this backup must not replace it.
+    name: 'daiane-fernandes-react-router',
     compatibilityDate: '2026-10-06',
     entrypoint: './workers/app.ts',
     previewUrls: false,

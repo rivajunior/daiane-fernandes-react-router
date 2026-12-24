@@ -1,16 +1,16 @@
-# Daiane Fernandes — landing page
+# Daiane Fernandes — landing page, React Router version
 
-[![CI](https://github.com/rivajunior/daiane-fernandes/actions/workflows/ci.yml/badge.svg)](https://github.com/rivajunior/daiane-fernandes/actions/workflows/ci.yml)
+[![CI](https://github.com/rivajunior/daiane-fernandes-react-router/actions/workflows/ci.yml/badge.svg)](https://github.com/rivajunior/daiane-fernandes-react-router/actions/workflows/ci.yml)
 
-The production website of Daiane Fernandes, a nutritionist who sees patients online across Brazil: a single page in Brazilian Portuguese that explains her work and sends visitors to WhatsApp to book.
+> **This is the backup, not the live version.** The live site, [daianefernandes.ntr.br](https://daianefernandes.ntr.br/), is now built with Astro in [`daiane-fernandes`](https://github.com/rivajunior/daiane-fernandes), the main repository. This React Router version ran it until 2026-12-24. The two are [compared with measurements](https://github.com/rivajunior/daiane-fernandes/blob/main/docs/comparison.md) there.
 
-**Live:** [daianefernandes.ntr.br](https://daianefernandes.ntr.br/)
+The first version of the website of Daiane Fernandes, a nutritionist who sees patients online across Brazil: a single page in Brazilian Portuguese that explains her work and sends visitors to WhatsApp to book.
 
 ![The top of the page on a desktop screen: logo, menu, headline, booking button and portrait](docs/screenshot.jpg)
 
 ## My role
 
-Daiane wrote the page's text. I made the product, design and technical decisions, and I build and run the site.
+Daiane wrote the page's text. I made the product, design and technical decisions, and I built the site.
 
 ## Highlights
 
@@ -42,16 +42,16 @@ vp install
 vp run dev
 ```
 
-| Command            | Does                                             |
-| ------------------ | ------------------------------------------------ |
-| `vp run dev`       | Dev server                                       |
-| `vp run build`     | Production build                                 |
-| `vp check`         | Format, lint and type check                      |
-| `vp run typecheck` | Generate Worker and route types, then check them |
-| `vp run test`      | Unit tests (Vitest)                              |
-| `vp run test:e2e`  | Build, then Playwright and axe                   |
-| `vp run lhci`      | Build, then Lighthouse CI                        |
-| `vp run deploy`    | Build and `cf deploy` ([guide](docs/deploy.md))  |
+| Command            | Does                                                  |
+| ------------------ | ----------------------------------------------------- |
+| `vp run dev`       | Dev server                                            |
+| `vp run build`     | Production build                                      |
+| `vp check`         | Format, lint and type check                           |
+| `vp run typecheck` | Generate Worker and route types, then check them      |
+| `vp run test`      | Unit tests (Vitest)                                   |
+| `vp run test:e2e`  | Build, then Playwright and axe                        |
+| `vp run lhci`      | Build, then Lighthouse CI                             |
+| `vp run deploy`    | Build and deploy the backup ([guide](docs/deploy.md)) |
 
 Before the first end-to-end run, install the browser with `vp exec playwright install chromium`.
 
