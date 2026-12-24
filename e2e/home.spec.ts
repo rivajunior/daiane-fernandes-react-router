@@ -94,3 +94,12 @@ test('the phone page stays short and every illustration is decorative', async ({
   await expect(page.locator('svg.art:not([aria-hidden="true"])')).toHaveCount(0)
   await expect(page.locator('main [style]')).toHaveCount(0)
 })
+
+test('the photo placeholder comes with the page, not as another request', async ({ page }) => {
+  await gotoHome(page)
+
+  await expect(page.locator('.hero__figure picture')).toHaveCSS(
+    'background-image',
+    /^url\("data:image\/webp;base64,/u,
+  )
+})

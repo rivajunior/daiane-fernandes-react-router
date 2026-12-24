@@ -23,11 +23,20 @@ const types: Record<string, string> = {
 }
 const compressible = new Set(['.html', '.js', '.css', '.txt', '.xml'])
 
-function parseHeaders(path: string): Record<string, string> {
+// Whether a rule for another host, such as the preview's, covers this request.
+function matchesUrl(pattern: string, url: string): boolean {
+  const source = pattern
+    .replaceAll(/[.+?^${}()|[\]\\]/gu, '\\$&')
+    .replaceAll(/:[a-z]+/giu, '[^./]+')
+    .replaceAll('*', '.*')
+  return new RegExp(`^${source}$`, 'u').test(url)
+}
+
+function parseHeaders(host: string, path: string): Record<string, string> {
   const rules = new Map<string, Record<string, string>>()
   let current = ''
   for (const line of readFileSync(join(root, '_headers'), 'utf8').split('\n')) {
-    if (line.startsWith('/')) {
+    if (line.startsWith('/') || line.startsWith('https://')) {
       current = line.trim()
       rules.set(current, {})
     } else if (line.trim() && current) {
@@ -40,7 +49,10 @@ function parseHeaders(path: string): Record<string, string> {
   }
   const matched: Record<string, string> = { ...rules.get('/*') }
   for (const [pattern, headers] of rules) {
-    if (pattern !== '/*' && path.startsWith(pattern.replace('*', ''))) {
+    const covers = pattern.startsWith('/')
+      ? path.startsWith(pattern.replace('*', ''))
+      : matchesUrl(pattern, `https://${host}${path}`)
+    if (pattern !== '/*' && covers) {
       Object.assign(matched, headers)
     }
   }
@@ -75,7 +87,7 @@ createServer((request, response) => {
   }
   const headers: Record<string, string> = {
     'content-type': types[extension] ?? 'application/octet-stream',
-    ...parseHeaders(url.pathname),
+    ...parseHeaders(request.headers.host ?? '', url.pathname),
   }
   if (compressible.has(extension) && String(request.headers['accept-encoding']).includes('br')) {
     body =

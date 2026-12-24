@@ -51,15 +51,24 @@ export default function App(): React.ReactElement {
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps): React.ReactElement {
   const isNotFound = isRouteErrorResponse(error) && error.status === 404
+  const title = isNotFound ? 'Página não encontrada' : 'Algo deu errado'
 
   return (
-    <main>
-      <h1>{isNotFound ? 'Página não encontrada' : 'Algo deu errado'}</h1>
+    <main id="conteudo" className="container">
+      <title>{title}</title>
+      <h1>{title}</h1>
       <p>
         {isNotFound
           ? 'O endereço que você tentou abrir não existe.'
           : 'Tente novamente em instantes.'}
       </p>
+      {isNotFound ? (
+        <p className="not-found__back">
+          <a className="button" href="/">
+            Voltar para a página inicial
+          </a>
+        </p>
+      ) : null}
     </main>
   )
 }

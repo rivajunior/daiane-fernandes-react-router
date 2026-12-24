@@ -24,6 +24,8 @@ const PRESETS = {
 } as const
 
 const OUT_DIR = 'public/images'
+// Apart from the photos, because the build writes it into the CSS.
+const BLUR_DIR = 'app/assets'
 
 const [name, source] = process.argv.slice(2)
 if ((name !== 'hero' && name !== 'about') || source === undefined || source === '') {
@@ -52,11 +54,12 @@ for (const w of widths) {
 }
 
 if (blur) {
+  mkdirSync(BLUR_DIR, { recursive: true })
   await cropped()
     .resize(24, 30)
     .blur(1)
     .webp({ quality: 50, effort: 6 })
-    .toFile(`${OUT_DIR}/${basename}-blur.webp`)
+    .toFile(`${BLUR_DIR}/${basename}-blur.webp`)
 }
 
 console.log(`Wrote ${basename} images (${widths.join(', ')}px) to ${OUT_DIR}`)

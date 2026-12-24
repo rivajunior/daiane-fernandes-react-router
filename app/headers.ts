@@ -62,6 +62,8 @@ function rule(path: string, headers: Record<string, string>): string {
 export function buildHeadersFile(options: HeaderOptions): string {
   return [
     rule('/*', buildSecurityHeaders(options)),
+    // The workers.dev address is a copy of the live site, which is the one to be found.
+    rule('https://:worker.:subdomain.workers.dev/*', { 'X-Robots-Tag': 'noindex' }),
     rule('/fonts/*', { 'Cache-Control': IMMUTABLE_CACHE }),
     rule('/assets/*', { 'Cache-Control': IMMUTABLE_CACHE }),
     rule('/images/*', { 'Cache-Control': LONG_CACHE }),

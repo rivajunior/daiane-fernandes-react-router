@@ -66,6 +66,9 @@ test('headers file covers all routes and caches fonts and assets', () => {
   expect(file).toContain('/fonts/*\n  Cache-Control: public, max-age=31536000, immutable')
   expect(file).toContain('/assets/*\n  Cache-Control: public, max-age=31536000, immutable')
   expect(file).not.toContain('/api/')
+  // Only the workers.dev copy asks search engines to stay away.
+  expect(file).toContain('https://:worker.:subdomain.workers.dev/*\n  X-Robots-Tag: noindex')
+  expect(file.match(/X-Robots-Tag/gu)).toHaveLength(1)
 })
 
 test('withSecurityHeaders adds headers to a response without dropping existing ones', async () => {

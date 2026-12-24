@@ -71,6 +71,7 @@ export function Hero(): React.ReactElement {
                 sizes={HERO_PHOTO.sizes}
                 width="880"
                 height="1100"
+                loading="eager"
                 fetchPriority="high"
                 decoding="async"
                 alt={hero.photoAlt}
