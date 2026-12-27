@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/rivajunior/daiane-fernandes-react-router/actions/workflows/ci.yml/badge.svg)](https://github.com/rivajunior/daiane-fernandes-react-router/actions/workflows/ci.yml)
 
-> **This is the backup, not the live version.** The live site, [daianefernandes.ntr.br](https://daianefernandes.ntr.br/), is now built with Astro in [`daiane-fernandes`](https://github.com/rivajunior/daiane-fernandes), the main repository. This React Router version ran it until 2026-12-24. The two are [compared with measurements](https://github.com/rivajunior/daiane-fernandes/blob/main/docs/comparison.md) there.
+> **This is the backup, not the live version.** The live site, [daianefernandes.ntr.br](https://daianefernandes.ntr.br/), is now built with Astro in [`daiane-fernandes`](https://github.com/rivajunior/daiane-fernandes), the main repository. This React Router version ran it until 2026-12-24.
 
 The first version of the website of Daiane Fernandes, a nutritionist who sees patients online across Brazil: a single page in Brazilian Portuguese that explains her work and sends visitors to WhatsApp to book.
 
